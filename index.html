@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exiled Ultimate | Premium Script</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg: #030303;
+            --card: rgba(17, 17, 17, 0.8);
+            --accent: #ffffff;
+            --text-secondary: #888888;
+            --border: #222222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Background Animado (Canvas) --- */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* --- Intro Animation --- */
+        #intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeOut 1s ease forwards 2s;
+        }
+
+        .intro-text {
+            font-weight: 900;
+            font-size: 2.5rem;
+            letter-spacing: 10px;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: pulseIn 1.5s ease forwards;
+        }
+
+        @keyframes pulseIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* --- Main Content --- */
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 650px;
+            opacity: 0;
+            animation: fadeInMain 1.2s ease forwards 2.5s;
+            z-index: 10;
+        }
+
+        @keyframes fadeInMain {
+            to { opacity: 1; }
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 3.5rem; /* Mais espaço abaixo do título */
+            background: linear-gradient(180deg, #ffffff 30%, #444444 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+        }
+
+        .script-box {
+            background: var(--card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px; /* Mais espaço interno */
+            position: relative;
+            margin-bottom: 4rem; /* Espaço generoso para o botão do YT */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        code {
+            display: block;
+            color: var(--text-secondary);
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            margin-bottom: 30px; /* Mais espaço antes do botão */
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .btn-copy {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-copy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .btn-youtube {
+            text-decoration: none;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            opacity: 0.6;
+            transition: all 0.3s;
+            padding: 10px 20px;
+            border: 1px solid transparent;
+            border-radius: 50px;
+        }
+
+        .btn-youtube:hover {
+            opacity: 1;
+            border-color: #ff0000;
+            background: rgba(255, 0, 0, 0.05);
+        }
+
+        .copied-msg {
+            position: absolute;
+            top: 15px;
+            right: 40px;
+            font-size: 0.8rem;
+            color: #00ff88;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="intro">
+        <div class="intro-text">EXILED</div>
+    </div>
+
+    <div class="container">
+        <h1>EXILED ULTIMATE</h1>
+
+        <div class="script-box">
+            <span id="copyMsg" class="copied-msg">Copiado com sucesso!</span>
+            <code id="scriptCode">loadstring(game:HttpGet("https://pastebin.com/raw/ghf4biEh"))()</code>
+            
+            <button class="btn-copy" onclick="copyScript()">
+                <i data-lucide="copy"></i>
+                COPIAR SCRIPT
+            </button>
+        </div>
+
+        <a href="https://www.youtube.com/@ExiledScripts" target="_blank" class="btn-youtube">
+            <i data-lucide="youtube"></i>
+            Inscreva-se para mais scripts
+        </a>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // --- Configuração das Linhas Animadas ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+        }
+
+        function createParticles() {
+            for (let i = 0; i < 80; i++) particles.push(new Particle());
+        }
+
+        function drawLines() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+            ctx.lineWidth = 1;
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(drawLines);
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+        createParticles();
+        drawLines();
+
+        // --- Função Copiar ---
+        function copyScript() {
+            const code = document.getElementById('scriptCode').innerText;
+            const msg = document.getElementById('copyMsg');
+            navigator.clipboard.writeText(code).then(() => {
+                msg.style.opacity = '1';
+                setTimeout(() => msg.style.opacity = '0', 2000);
+            });
+        }
+    </script>
+</body>
+</html>
